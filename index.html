@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibre 25 · Completos Gigantes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: callejero, contundente, con hambre — como el letrero del local
+   IDEA: la pizarra-letrero luminoso de un carrito de completos de noche
+   PICTURE: el logo sobre un halo naranjo, y botones gruesos como fichas de pedido
+   COLOUR and TYPE: negro carbón, naranjo #F7931E, rojo #E01E25; Lilita One + Rubik
+   LAYOUT: una columna tipo linktree de 480px, centrada, pensada para el celular */
+:root{color-scheme:dark;--bg:#0a0a0a;--card:#161414;--line:#2a2523;--ink:#fff;--mute:#c9bfb8;--or:#F7931E;--or2:#ffb347;--red:#E01E25;--red2:#b5121a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(60% 38% at 50% 0%,rgba(247,147,30,.28),transparent 70%),radial-gradient(50% 30% at 50% 100%,rgba(224,30,37,.22),transparent 70%)}
+.wrap{position:relative;max-width:480px;margin:0 auto;padding:28px 18px 40px}
+header{text-align:center}
+.logo{display:block;width:min(300px,82%);height:auto;margin:4px auto 18px;filter:drop-shadow(0 8px 28px rgba(247,147,30,.35))}
+h1{font:400 clamp(30px,8.5vw,40px)/1.02 "Lilita One",Rubik,sans-serif;margin:0;text-transform:uppercase;text-wrap:balance}
+h1 .tag{display:inline-block;background:linear-gradient(180deg,var(--or2),var(--or));color:#1b0f02;padding:4px 14px 2px;border-radius:10px;transform:rotate(-2deg);box-shadow:0 6px 0 #a85a06}
+h1 .sub{display:block;margin-top:12px}
+.lead{color:var(--mute);margin:10px 0 0;font-size:15px}
+h2{font:400 22px/1.1 "Lilita One",Rubik,sans-serif;text-transform:uppercase;margin:34px 0 12px;display:flex;align-items:center;gap:8px;justify-content:center;text-align:center}
+h2 svg{width:22px;height:22px;flex:none;fill:var(--or)}
+.btns{display:grid;gap:12px}
+.loc{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:72px;border-radius:18px;text-decoration:none;color:#fff;
+ background:linear-gradient(180deg,#ef2a31,var(--red2));box-shadow:0 5px 0 #6e0a0f,0 12px 26px rgba(224,30,37,.25);transition:transform .12s,box-shadow .12s}
+.loc:nth-child(2){background:linear-gradient(180deg,var(--or2),var(--or));color:#1b0f02;box-shadow:0 5px 0 #a85a06,0 12px 26px rgba(247,147,30,.25)}
+.loc:hover{transform:translateY(-2px)}
+.loc:active{transform:translateY(4px);box-shadow:0 1px 0 #6e0a0f}
+.loc:nth-child(2):active{box-shadow:0 1px 0 #a85a06}
+.loc:focus-visible,.menu-btn:focus-visible,.x:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pin{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18)}
+.loc:nth-child(2) .pin{background:rgba(0,0,0,.12)}
+.pin svg{width:22px;height:22px;fill:currentColor}
+.loc .t{flex:1}
+.loc b{display:block;font-weight:800;font-size:17px;line-height:1.2}
+.loc small{display:block;font-size:14px;opacity:.88}
+.go{flex:none;font-weight:700;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:2px}
+.go svg{width:16px;height:16px;fill:currentColor}
+.items{display:grid;gap:10px}
+.it{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.it .t{flex:1}
+.it b{display:block;font-weight:800;text-transform:uppercase;font-size:15px;line-height:1.2}
+.it small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.price{flex:none;font:400 22px/1 "Lilita One",Rubik,sans-serif;background:var(--red);padding:8px 10px 6px;border-radius:10px;transform:rotate(-3deg);white-space:nowrap}
+.menu-btn{margin-top:12px;width:100%;min-height:54px;border-radius:16px;border:2px solid var(--or);background:transparent;color:var(--or);font:700 16px Rubik,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.menu-btn:hover{background:rgba(247,147,30,.1)}
+.menu-btn svg{width:20px;height:20px;fill:currentColor}
+.cta{margin-top:34px;text-align:center;background:linear-gradient(180deg,#ef2a31,var(--red2));border-radius:18px;padding:18px 16px}
+.cta b{display:block;font:400 clamp(22px,6.5vw,27px)/1.05 "Lilita One",Rubik,sans-serif;text-transform:uppercase}
+.cta span{display:block;margin-top:4px;font-style:italic}
+footer{text-align:center;color:#8a807a;font-size:13px;margin-top:22px}
+dialog{border:0;padding:0;background:transparent;max-width:min(520px,94vw);max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{display:block;width:100%;height:auto;max-height:88vh;object-fit:contain;border-radius:14px}
+.x{display:block;margin:10px auto 0;min-height:44px;padding:0 22px;border-radius:22px;border:0;background:#fff;color:#111;font:700 15px Rubik,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.loc{transition:none}.loc:hover{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="logo.png" alt="Calibre 25 · Completos Gigantes" width="800" height="483">
+    <h1><span class="tag">El sabor gigante</span><span class="sub">de Maipú</span></h1>
+    <p class="lead">Comida rápida de otro nivel.</p>
+  </header>
+
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>3 locales, el mismo sabor</h2>
+  <nav class="btns" aria-label="Locales en Google Maps">
+    <a class="loc" href="https://www.google.com/maps/search/?api=1&amp;query=Chacabuco+61,+Maip%C3%BA,+Regi%C3%B3n+Metropolitana,+Chile" target="_blank" rel="noopener">
+      <span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+      <span class="t"><b>Chacabuco 61</b><small>Maipú</small></span>
+      <span class="go">Cómo llegar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6-1.4-1.4L12.2 12 7.6 7.4z"/></svg></span>
+    </a>
+    <a class="loc" href="https://www.google.com/maps/search/?api=1&amp;query=Calibre+25+Chacabuco+177+Maip%C3%BA&amp;query_place_id=ChIJUdmkeQDdYpYR-1K0Xhq7gxA" target="_blank" rel="noopener">
+      <span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+      <span class="t"><b>Chacabuco 177</b><small>Plaza Maipú</small></span>
+      <span class="go">Cómo llegar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6-1.4-1.4L12.2 12 7.6 7.4z"/></svg></span>
+    </a>
+    <a class="loc" href="https://www.google.com/maps/search/?api=1&amp;query=Calibre+25+Primo+de+Rivera+914+Maip%C3%BA&amp;query_place_id=ChIJUxKI_znDYpYRkEWx9LWW4ao" target="_blank" rel="noopener">
+      <span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+      <span class="t"><b>Primo de Rivera 914</b><small>Esquina Américo Vespucio</small></span>
+      <span class="go">Cómo llegar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6-1.4-1.4L12.2 12 7.6 7.4z"/></svg></span>
+    </a>
+  </nav>
+
+  <h2>Lo más pedido</h2>
+  <div class="items">
+    <div class="it"><span class="t"><b>Completo o Italiano Gigante</b><small>+ bebida, té o café express</small></span><span class="price">$3.600</span></div>
+    <div class="it"><span class="t"><b>2 Churrascos</b><small>Italiano, tomate mayo o Barros Luco</small></span><span class="price">$7.300</span></div>
+    <div class="it"><span class="t"><b>Sándwich Mechada</b><small>Italiano, Luco o completa</small></span><span class="price">$5.000</span></div>
+  </div>
+  <button class="menu-btn" id="open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 4v2h10V7zm0 4v2h10v-2zm0 4v2h7v-2z"/></svg>Ver la carta</button>
+
+  <div class="cta"><b>¡Ven por tu antojo favorito!</b><span>Visítanos en tu local más cercano.</span></div>
+  <footer>Calibre 25 · Completos Gigantes · Maipú</footer>
+</div>
+
+<dialog id="dlg" aria-label="Carta Calibre 25">
+  <img src="carta.jpg" alt="Carta de Calibre 25 con los más pedidos y precios" width="900" height="1600" loading="lazy">
+  <button class="x" id="close" type="button">Cerrar</button>
+</dialog>
+
+<script>
+{
+  const d=document.getElementById('dlg');
+  document.getElementById('open').addEventListener('click',()=>{try{d.showModal()}catch(e){d.setAttribute('open','')}});
+  document.getElementById('close').addEventListener('click',()=>d.close());
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+}
+</script>
+</body>
+</html>
