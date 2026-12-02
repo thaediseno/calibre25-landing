@@ -8,11 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: callejero, contundente, con hambre — como el letrero del local
-   IDEA: la pizarra-letrero luminoso de un carrito de completos de noche
-   PICTURE: el logo sobre un halo naranjo, y botones gruesos como fichas de pedido
-   COLOUR and TYPE: negro carbón, naranjo #F7931E, rojo #E01E25; Lilita One + Rubik
-   LAYOUT: una columna tipo linktree de 480px, centrada, pensada para el celular */
+/* Landing Calibre 25 — negro carbón, naranjo #F7931E, rojo #E01E25; Lilita One + Rubik */
 :root{color-scheme:dark;--bg:#0a0a0a;--card:#161414;--line:#2a2523;--ink:#fff;--mute:#c9bfb8;--or:#F7931E;--or2:#ffb347;--red:#E01E25;--red2:#b5121a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -44,6 +40,15 @@ h2 svg{width:22px;height:22px;flex:none;fill:var(--or)}
 .loc small{display:block;font-size:14px;opacity:.88}
 .go{flex:none;font-weight:700;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:2px}
 .go svg{width:16px;height:16px;fill:currentColor}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.so{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:#fff;text-decoration:none;font-weight:700;font-size:15px;transition:transform .12s,border-color .12s}
+.so:hover{transform:translateY(-2px);border-color:var(--or)}
+.so:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.so i{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center}
+.so i svg{width:19px;height:19px;fill:#fff}
+.so.ig i{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
+.so.fb i{background:#1877F2}
+@media (max-width:340px){.social{grid-template-columns:1fr}}
 .items{display:grid;gap:10px}
 .it{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .it .t{flex:1}
@@ -61,7 +66,7 @@ dialog{border:0;padding:0;background:transparent;max-width:min(520px,94vw);max-h
 dialog::backdrop{background:rgba(0,0,0,.85)}
 dialog img{display:block;width:100%;height:auto;max-height:88vh;object-fit:contain;border-radius:14px}
 .x{display:block;margin:10px auto 0;min-height:44px;padding:0 22px;border-radius:22px;border:0;background:#fff;color:#111;font:700 15px Rubik,sans-serif;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.loc{transition:none}.loc:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.loc,.so{transition:none}.loc:hover,.so:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -71,6 +76,15 @@ dialog img{display:block;width:100%;height:auto;max-height:88vh;object-fit:conta
     <h1><span class="tag">El sabor gigante</span><span class="sub">de Maipú</span></h1>
     <p class="lead">Comida rápida de otro nivel.</p>
   </header>
+
+  <nav class="social" aria-label="Redes sociales">
+    <a class="so ig" href="https://www.instagram.com/calibre_25_maipu" target="_blank" rel="noopener">
+      <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.8a3.1 3.1 0 1 1 0-6.2 3.1 3.1 0 0 1 0 6.2zM17 5.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM21.9 7.9c-.1-1.6-.4-3-1.6-4.2S17.7 2.2 16.1 2.1C14.5 2 9.5 2 7.9 2.1 6.3 2.2 4.9 2.5 3.7 3.7S2.2 6.3 2.1 7.9C2 9.5 2 14.5 2.1 16.1c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.6 0-8.2zm-2 9.9a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.4.4-5.9.4s-4.6.1-5.9-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.4-.4-5.8s-.1-4.6.4-5.9a3.3 3.3 0 0 1 1.9-1.9c1.3-.5 4.4-.4 5.9-.4s4.6-.1 5.9.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.4.4 5.9s.1 4.5-.4 5.8z"/></svg></i>Instagram
+    </a>
+    <a class="so fb" href="https://www.facebook.com/Calibre25completosgigantes" target="_blank" rel="noopener">
+      <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v1.9H8V11.7h2.6V21.5H14V11.7h2.6l.4-3.2z"/></svg></i>Facebook
+    </a>
+  </nav>
 
   <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>3 locales, el mismo sabor</h2>
   <nav class="btns" aria-label="Locales en Google Maps">
